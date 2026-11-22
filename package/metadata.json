@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Id": "local.claudeusage",
+        "Name": "Claude Usage",
+        "Name[es]": "Uso de Claude",
+        "Description": "Subscription limits and token usage for Claude Code",
+        "Description[es]": "Límites de la suscripción y uso de tokens de Claude Code",
+        "Icon": "utilities-system-monitor",
+        "Category": "System Information",
+        "Version": "1.0.0",
+        "License": "MIT",
+        "Authors": [{ "Name": "Axel" }]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}
