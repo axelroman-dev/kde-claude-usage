@@ -15,17 +15,18 @@ PlasmoidItem {
     readonly property string scriptPath: Qt.resolvedUrl("../code/claude_usage.py").toString().replace(/^file:\/\//, "")
     readonly property var limits: (stats && stats.subscription && stats.subscription.limits) ? stats.subscription.limits : []
 
-    // Límite que se muestra en el panel según la configuración
-    readonly property var panelLimit: {
-        if (limits.length === 0) return null
+    // Límites que se muestran en el panel según la configuración
+    readonly property var panelLimits: {
+        if (limits.length === 0) return []
         const mode = Plasmoid.configuration.panelLimit
         if (mode === "max") {
             let best = limits[0]
             for (const l of limits) if (l.percent > best.percent) best = l
-            return best
+            return [best]
         }
-        for (const l of limits) if (l.group === mode || l.kind === mode) return l
-        return limits[0]
+        const groups = mode === "both" ? ["session", "weekly"] : [mode]
+        const found = groups.map(g => limits.find(l => l.group === g || l.kind === g)).filter(l => l !== undefined)
+        return found.length > 0 ? found : [limits[0]]
     }
 
     function severityColor(percent) {
@@ -51,6 +52,15 @@ PlasmoidItem {
         const m = Math.floor((diff % 3600) / 60)
         let s = d > 0 ? i18n("%1 d %2 h", d, h) : (h > 0 ? i18n("%1 h %2 min", h, m) : i18n("%1 min", m))
         return i18n("se reinicia en %1", s)
+    }
+
+    // Versión corta para el panel: "1d 20h", "4h 25m", "12m"
+    function fmtResetShort(iso) {
+        if (!iso) return ""
+        const min = Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / 60000))
+        const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60
+        if (d > 0) return i18n("%1d %2h", d, h)
+        return h > 0 ? i18n("%1h %2m", h, m) : i18n("%1m", m)
     }
 
     function refresh(force) {
@@ -105,7 +115,7 @@ PlasmoidItem {
     }
 
     Plasmoid.icon: "utilities-system-monitor"
-    Plasmoid.status: (panelLimit && panelLimit.percent >= 90) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
+    Plasmoid.status: panelLimits.some(l => l.percent >= 90) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {

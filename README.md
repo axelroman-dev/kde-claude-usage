@@ -2,7 +2,7 @@
 
 Plasmoide para el panel que muestra cuánto has usado de tu suscripción de Claude y los tokens que consume Claude Code.
 
-- **En el panel:** un anillo con el porcentaje del límite elegido (sesión de 5 h, semanal o el más alto). Se pone amarillo al 70% y rojo al 90%.
+- **En el panel:** un anillo con el porcentaje de la sesión de 5 h y otro con el semanal (`5h` y `7d`), cada uno con el tiempo que falta para su reinicio. También se puede mostrar solo uno de los dos o el más alto. Cada anillo se pone amarillo al 70% y rojo al 90%.
 - **Al hacer clic:** las barras de cada límite con la hora de reinicio, el reparto del uso semanal por producto, los tokens de hoy y de los últimos 7 días, un gráfico por día y el desglose por modelo y por proyecto.
 - **Clic central:** fuerza la actualización. **Clic derecho:** "Actualizar ahora" y "Abrir uso en claude.ai".
 
@@ -32,7 +32,7 @@ Si actualizas el widget y no ves los cambios, reinicia Plasma con `plasmashell -
 
 ## Configuración
 
-Clic derecho → *Configurar Uso de Claude…*: intervalo de actualización, qué límite mostrar en el panel, si se ve el texto junto al anillo, desactivar la consulta remota (solo datos locales) y la ruta de Python.
+Clic derecho → *Configurar Uso de Claude…*: intervalo de actualización, qué límite mostrar en el panel, qué elementos se ven (círculo, días, porcentaje, tiempo hasta el reinicio), desactivar la consulta remota (solo datos locales) y la ruta de Python.
 
 ## Depurar
 
